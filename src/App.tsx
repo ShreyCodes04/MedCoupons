@@ -4,6 +4,7 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 import cerebellumLogo from "../Cerebellum.png";
 import prepLadderLogo from "../Prepladder.png";
 import pwMedEdLogo from "../pwmeded.png";
+import pwMedEdBdsLogo from "../PW MEDED BDS.jpg";
 import {
   ArrowDown,
   Brain,
@@ -139,6 +140,14 @@ const platformCards = [
     name: "PW MedEd",
     description: "Single Plan that covers all 19 subjects with live and recorded lectures.",
     link: "#/platform/pwmeded",
+  },
+  {
+    id: 4,
+    logo: pwMedEdBdsLogo,
+    name: "PW MedED BDS",
+    description:
+      "Covers core BDS curriculum topics including Dental Anatomy, Oral Histology, Dental Materials, and Oral Pathology.",
+    link: "#/platform/pwmeded-bds",
   },
 ] as const;
 
@@ -726,15 +735,22 @@ const prepladderPlans = [
   {
     slug: "mbbs",
     title: "MBBS Plans",
-    description: "Prof 1, Prof 2, Prof 3, Prof 4 plans",
+    description: "Prof 1, Prof 2, and combined Prof plans",
     icon: GraduationCap,
     live: false,
   },
   {
     slug: "super-speciality",
-    title: "Super Speciality Plans",
+    title: "NEET SS Plans",
     description: "Medicine, Surgery & Pediatrics",
     icon: Building2,
+    live: false,
+  },
+  {
+    slug: "residency",
+    title: "Residency Plans",
+    description: "ENT, OBS-GYN, Radiology, Psychiatric.",
+    icon: Stethoscope,
     live: false,
   },
   {
@@ -765,6 +781,495 @@ const prepladderFaqs = [
   {
     question: "Do MBBS plans cover all professional years?",
     answer: "Yes, the MBBS plans are split by Prof 1 to Prof 4 coverage.",
+  },
+] as const;
+
+const prepladderResidencyFeatures = [
+  {
+    title: "Conceptual Video Lectures",
+    description:
+      "100-200+ hours of high-yield video content curated by India's top faculty.",
+    icon: Video,
+  },
+  {
+    title: "Clinical QBank",
+    description:
+      "Over 1,500 clinical questions in dual format with detailed solutions.",
+    icon: ClipboardList,
+  },
+  {
+    title: "Structured Notes",
+    description:
+      "Concise, self-explanatory notes aligned with video lectures, often available in both soft and hard copy.",
+    icon: NotebookText,
+  },
+  {
+    title: "Treasures & Summary Charts",
+    description:
+      "Quick revision tools including 500+ summary charts and mind-maps for rapid recall.",
+    icon: FileStack,
+  },
+  {
+    title: "Exam-Focused Strategy",
+    description:
+      "Content aligned with standard textbooks such as Scott Brown, Williams, and David Sutton.",
+    icon: Target,
+  },
+] as const;
+
+const prepladderResidencySubjects = [
+  {
+    title: "ENT",
+    description: "Focused ENT preparation with high-yield videos and clinical QBanks.",
+    icon: Stethoscope,
+  },
+  {
+    title: "OBS-GYN",
+    description: "Structured obstetrics and gynecology revision with core clinical coverage.",
+    icon: HeartPulse,
+  },
+  {
+    title: "Radiology",
+    description: "Image-based prep with visual learning and standard textbook alignment.",
+    icon: Microscope,
+  },
+  {
+    title: "Psychiatric",
+    description: "Concept-first psychiatry coverage with concise notes and question practice.",
+    icon: Brain,
+  },
+] as const;
+
+const prepladderResidencyFaqs = [
+  {
+    question: "Does DRGHOSH work on Residency plans?",
+    answer: "Yes. DRGHOSH applies to PrepLadder Residency packs wherever the offer is active.",
+  },
+  {
+    question: "Which specialties are covered in Residency plans?",
+    answer: "The current focus specialties are ENT, OBS-GYN, Radiology, and Psychiatric.",
+  },
+  {
+    question: "Do Residency plans include QBank access?",
+    answer: "Yes. Residency plans include a clinical QBank with dual-format questions and explanations.",
+  },
+  {
+    question: "Are notes included with Residency plans?",
+    answer: "Yes. Structured notes are available, typically in soft copy and sometimes hard copy.",
+  },
+  {
+    question: "Are prices fixed permanently?",
+    answer: "No. Residency plan pricing is promotional and can change on the provider site.",
+  },
+] as const;
+
+const prepladderEntFeatures = [
+  {
+    title: "India's Top ENT Faculty",
+    description: "Get expert guidance and learn in a simplified manner from Dr. Vyshnavi Bommakanti.",
+    icon: GraduationCap,
+  },
+  {
+    title: "Comprehensive Syllabus Coverage",
+    description: "This course offers well-rounded coverage of the entire MS ENT syllabus.",
+    icon: BookOpen,
+  },
+  {
+    title: "One-stop Preparation Solution",
+    description: "Learn from video lectures and more for holistic exam preparation.",
+    icon: Video,
+  },
+  {
+    title: "1,500 Clinical Questions",
+    description: "Practice 1,500 clinical questions in dual format with detailed explanations.",
+    icon: ClipboardList,
+  },
+  {
+    title: "500 Summary Charts",
+    description: "Revise faster with 500 summary charts designed for quick retention.",
+    icon: FileStack,
+  },
+  {
+    title: "Concise Notes",
+    description: "Concise notes aligned with video lectures for cleaner revision.",
+    icon: NotebookText,
+  },
+] as const;
+
+const prepladderEntPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹44,000/-",
+    couponPrice: "₹30,999/-",
+    benefit: "(+30 Days Extra Validity)",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹56,500/-",
+    couponPrice: "₹39,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "18 Months",
+    websitePrice: "₹66,500/-",
+    couponPrice: "₹47,399/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "24 Months",
+    websitePrice: "₹69,500/-",
+    couponPrice: "₹48,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "36 Months",
+    websitePrice: "₹80,500/-",
+    couponPrice: "₹61,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+] as const;
+
+const prepladderEntExtensionPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹32,500",
+    couponPrice: "₹21,999/-",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹51,000",
+    couponPrice: "₹28,999/-",
+  },
+] as const;
+
+const prepladderEntFaqs = [
+  {
+    question: "Does DRGHOSH work on ENT Residency plans?",
+    answer: "Yes. DRGHOSH is the coupon code to try on PrepLadder ENT Residency plan packs when the offer is active.",
+  },
+  {
+    question: "Who teaches the ENT Residency course?",
+    answer: "The ENT Residency course is guided by Dr. Vyshnavi Bommakanti with a structured, exam-focused approach.",
+  },
+  {
+    question: "Are notes included with the ENT plan?",
+    answer: "Yes. Concise notes aligned with the video lectures are included to support quick revision.",
+  },
+  {
+    question: "Do extension plans keep my momentum going?",
+    answer: "Yes. The extension packs are designed to continue access without a break so you can keep your prep consistent.",
+  },
+  {
+    question: "Can these prices change later?",
+    answer: "Yes. PrepLadder promotional pricing can change, so confirm the latest amount on the checkout page before purchase.",
+  },
+] as const;
+
+const prepladderObsGynFeatures = [
+  {
+    title: "India's Top OBS-GYN Faculty",
+    description: "Learn from Dr. Shonali Chandra, a distinguished OBS-GYN specialist.",
+    icon: GraduationCap,
+  },
+  {
+    title: "Comprehensive Syllabus Coverage",
+    description: "This course offers well-rounded coverage of the entire OBS-GYN syllabus.",
+    icon: BookOpen,
+  },
+  {
+    title: "One-stop Preparation Solution",
+    description: "Learn from video lectures and more for holistic exam preparation.",
+    icon: Video,
+  },
+  {
+    title: "1,500 Clinical Questions",
+    description: "Practice 1,500 clinical questions in dual format.",
+    icon: ClipboardList,
+  },
+  {
+    title: "500 Summary Charts",
+    description: "Quick revision support through 500 summary charts.",
+    icon: FileStack,
+  },
+  {
+    title: "Concise Notes",
+    description: "Concise notes aligned with video lectures for efficient revision.",
+    icon: NotebookText,
+  },
+] as const;
+
+const prepladderObsGynPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹38,000/-",
+    couponPrice: "₹25,999/-",
+    benefit: "(+30 Days Extra Validity)",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹52,000/-",
+    couponPrice: "₹32,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "18 Months",
+    websitePrice: "₹65,500/-",
+    couponPrice: "₹43,399/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "24 Months",
+    websitePrice: "₹69,000/-",
+    couponPrice: "₹44,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "36 Months",
+    websitePrice: "₹77,500/-",
+    couponPrice: "₹56,499/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+] as const;
+
+const prepladderObsGynExtensionPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹35,000",
+    couponPrice: "₹21,999/-",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹51,000",
+    couponPrice: "₹27,999/-",
+  },
+] as const;
+
+const prepladderObsGynFaqs = [
+  {
+    question: "Does DRGHOSH work on Residency OBS-GYN plans?",
+    answer: "Yes. DRGHOSH is the coupon code to use on Residency OBS-GYN plans whenever the offer is active.",
+  },
+  {
+    question: "Who teaches the OBS-GYN Residency course?",
+    answer: "The OBS-GYN Residency course is guided by Dr. Shonali Chandra for focused specialty preparation.",
+  },
+  {
+    question: "Are notes and summary charts included?",
+    answer: "Yes. The plan includes concise notes aligned with lectures and quick revision support through summary charts.",
+  },
+  {
+    question: "Is there an extension option available?",
+    answer: "Yes. Extension packs are available so you can continue your OBS-GYN residency prep without losing momentum.",
+  },
+  {
+    question: "Can the promotional prices change?",
+    answer: "Yes. PrepLadder promotional prices can change, so confirm the final amount on the provider site before checkout.",
+  },
+] as const;
+
+const prepladderRadiologyFeatures = [
+  {
+    title: "India's Top Radiology Faculty",
+    description: "Learn from Dr. Abhishek Jha, a distinguished Radiology specialist.",
+    icon: GraduationCap,
+  },
+  {
+    title: "170+ Hours of Conceptual Video Lectures",
+    description: "Bite-sized, expert-led content that fits between cases and demanding clinical duties.",
+    icon: Video,
+  },
+  {
+    title: "One-stop Preparation Solution",
+    description: "Learn from video lectures and more for holistic exam preparation.",
+    icon: Layers,
+  },
+  {
+    title: "Bridge Theory Into Practice",
+    description: "Understand what you're seeing, not just what to memorize.",
+    icon: Microscope,
+  },
+  {
+    title: "Adapted from Standard Textbooks",
+    description:
+      "Includes references from renowned resources like David Sutton and more, so you stay aligned with the gold standard.",
+    icon: BookOpen,
+  },
+  {
+    title: "Built to Strengthen Your Foundation",
+    description:
+      "Perfect for residents who want to master core concepts and develop strong clinical reasoning skills.",
+    icon: Target,
+  },
+] as const;
+
+const prepladderRadiologyPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹32,500/-",
+    couponPrice: "₹19,999/-",
+    benefit: "(+30 Days Extra Validity)",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹51,000/-",
+    couponPrice: "₹27,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "18 Months",
+    websitePrice: "₹60,000/-",
+    couponPrice: "₹33,399/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "24 Months",
+    websitePrice: "₹63,000/-",
+    couponPrice: "₹35,599/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "36 Months",
+    websitePrice: "₹75,500/-",
+    couponPrice: "₹47,499/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+] as const;
+
+const prepladderRadiologyExtensionPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹24,000",
+    couponPrice: "₹13,999/-",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹36,000",
+    couponPrice: "₹20,199/",
+  },
+] as const;
+
+const prepladderRadiologyFaqs = [
+  {
+    question: "Does DRGHOSH work on Residency Radiology plans?",
+    answer: "Yes. DRGHOSH is the coupon code to try on PrepLadder Radiology residency plans when the offer is active.",
+  },
+  {
+    question: "Who teaches the Radiology Residency course?",
+    answer: "The course is taught by Dr. Abhishek Jha with a concept-first approach for residency-level prep.",
+  },
+  {
+    question: "Is this course suitable for busy residents?",
+    answer: "Yes. The plan is designed with bite-sized video lectures and structured content that fits demanding schedules.",
+  },
+  {
+    question: "Are extension plans available for Radiology?",
+    answer: "Yes. Extension options are available so you can continue your Radiology prep without interruption.",
+  },
+  {
+    question: "Can PrepLadder pricing change later?",
+    answer: "Yes. Promotional pricing can change, so confirm the final amount on the provider site before checkout.",
+  },
+] as const;
+
+const prepladderPsychiatryFeatures = [
+  {
+    title: "India's Top Psychiatry Faculty",
+    description: "Learn from Dr. Ankit Goel, a distinguished Psychiatry specialist.",
+    icon: GraduationCap,
+  },
+  {
+    title: "Comprehensive Syllabus Coverage",
+    description: "This course offers well-rounded coverage of the entire Psychiatry syllabus.",
+    icon: BookOpen,
+  },
+  {
+    title: "One-stop Preparation Solution",
+    description: "Learn from video lectures and more for holistic exam preparation.",
+    icon: Video,
+  },
+  {
+    title: "1,500 Clinical Questions",
+    description: "Practice 1,500 clinical questions in dual format.",
+    icon: ClipboardList,
+  },
+  {
+    title: "500 Summary Charts",
+    description: "Quick revision support through 500 summary charts.",
+    icon: FileStack,
+  },
+  {
+    title: "Concise Notes",
+    description: "Concise notes aligned with video lectures.",
+    icon: NotebookText,
+  },
+] as const;
+
+const prepladderPsychiatryPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹43,500/-",
+    couponPrice: "₹30,499/-",
+    benefit: "(+30 Days Extra Validity)",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹54,500/-",
+    couponPrice: "₹38,499/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "18 Months",
+    websitePrice: "₹61,000/-",
+    couponPrice: "₹43,649/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "24 Months",
+    websitePrice: "₹67,000/-",
+    couponPrice: "₹47,599/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+  {
+    duration: "36 Months",
+    websitePrice: "₹76,500/-",
+    couponPrice: "₹58,999/-",
+    benefit: "(+60 Days Extra Validity)",
+  },
+] as const;
+
+const prepladderPsychiatryExtensionPricing = [
+  {
+    duration: "6 Months",
+    websitePrice: "₹35,000",
+    couponPrice: "₹21,999/-",
+  },
+  {
+    duration: "12 Months",
+    websitePrice: "₹51,000",
+    couponPrice: "₹27,999/-",
+  },
+] as const;
+
+const prepladderPsychiatryFaqs = [
+  {
+    question: "Does DRGHOSH work on Residency Psychiatry plans?",
+    answer: "Yes. DRGHOSH is the coupon code to use on Residency Psychiatry plans whenever the offer is active.",
+  },
+  {
+    question: "Who teaches the Psychiatry Residency course?",
+    answer: "The course is guided by Dr. Ankit Goel with focused specialty preparation for Psychiatry residents.",
+  },
+  {
+    question: "Does the plan include notes and summary charts?",
+    answer: "Yes. The Psychiatry plan includes concise notes aligned with lectures and quick revision support through summary charts.",
+  },
+  {
+    question: "Are extension packs available?",
+    answer: "Yes. Extension options are available so you can continue your Psychiatry prep without losing continuity.",
+  },
+  {
+    question: "Can these prices change later?",
+    answer: "Yes. PrepLadder promotional pricing can change, so verify the final amount on the provider site before checkout.",
   },
 ] as const;
 
@@ -1614,9 +2119,16 @@ type Route =
   | { page: "prepladderFmge" }
   | { page: "prepladderMbbs" }
   | { page: "prepladderSuperSpeciality" }
+  | { page: "prepladderResidency" }
+  | { page: "prepladderEnt" }
+  | { page: "prepladderObsGyn" }
+  | { page: "prepladderRadiology" }
+  | { page: "prepladderPsychiatry" }
   | { page: "prepladderExtension" }
   | { page: "prepladderLiveClasses" }
   | { page: "pwmeded" }
+  | { page: "pwmededBds" }
+  | { page: "privacyPolicy" }
   | { page: "placeholder"; title: string };
 
 const DEFAULT_TITLE = "Best NEET Course Coupon Codes | Save on Medical Courses";
@@ -1672,6 +2184,26 @@ function parseRoute(hash: string): Route {
     return { page: "prepladderSuperSpeciality" };
   }
 
+  if (baseHash === "#/platform/prepladder/plans/residency") {
+    return { page: "prepladderResidency" };
+  }
+
+  if (baseHash === "#/platform/prepladder/plans/residency-ent") {
+    return { page: "prepladderEnt" };
+  }
+
+  if (baseHash === "#/platform/prepladder/plans/residency-obsgyn") {
+    return { page: "prepladderObsGyn" };
+  }
+
+  if (baseHash === "#/platform/prepladder/plans/residency-radiology") {
+    return { page: "prepladderRadiology" };
+  }
+
+  if (baseHash === "#/platform/prepladder/plans/residency-psychiatry") {
+    return { page: "prepladderPsychiatry" };
+  }
+
   if (baseHash === "#/platform/prepladder/plans/extension") {
     return { page: "prepladderExtension" };
   }
@@ -1682,6 +2214,14 @@ function parseRoute(hash: string): Route {
 
   if (baseHash === "#/platform/pwmeded") {
     return { page: "pwmeded" };
+  }
+
+  if (baseHash === "#/platform/pwmeded-bds") {
+    return { page: "pwmededBds" };
+  }
+
+  if (baseHash === "#/privacy-policy") {
+    return { page: "privacyPolicy" };
   }
 
   if (baseHash.startsWith("#/platform/prepladder/plans/")) {
@@ -1791,6 +2331,31 @@ function App() {
       return;
     }
 
+    if (route.page === "prepladderResidency") {
+      document.title = "PrepLadder Residency Plans | DRGHOSH";
+      return;
+    }
+
+    if (route.page === "prepladderEnt") {
+      document.title = "PrepLadder Residency ENT Plans | DRGHOSH";
+      return;
+    }
+
+    if (route.page === "prepladderObsGyn") {
+      document.title = "PrepLadder Residency OBS-GYN Plans | DRGHOSH";
+      return;
+    }
+
+    if (route.page === "prepladderRadiology") {
+      document.title = "PrepLadder Residency Radiology Plans | DRGHOSH";
+      return;
+    }
+
+    if (route.page === "prepladderPsychiatry") {
+      document.title = "PrepLadder Residency Psychiatry Plans | DRGHOSH";
+      return;
+    }
+
     if (route.page === "prepladderExtension") {
       document.title = "PrepLadder Extension Plans | DRGHOSH";
       return;
@@ -1803,6 +2368,16 @@ function App() {
 
     if (route.page === "pwmeded") {
       document.title = "PW MedEd One Plan | MEDLIVE";
+      return;
+    }
+
+    if (route.page === "pwmededBds") {
+      document.title = "PW MedEd BDS | Coming Soon";
+      return;
+    }
+
+    if (route.page === "privacyPolicy") {
+      document.title = "Privacy Policy | MedicalCoupons.in";
       return;
     }
 
@@ -1943,7 +2518,7 @@ function App() {
                 </span>
               </div>
               <h2>Get Max Discount on Mission 3.0 Packs.</h2>
-              <p>Use the referral code below to unlock the current best pricing.</p>
+              <p>Use the referral code below to unlock the current best pricing. Apply our verified code to avail maximum discounts.</p>
               <div className="offer-action-row">
                 <button
                   type="button"
@@ -2359,7 +2934,7 @@ function App() {
                 </span>
               </div>
               <h2>Get Max Discount on FMGE Packs.</h2>
-              <p>Valid for courses of every durations (3 months to 5 years).</p>
+              <p>Valid for courses of every durations (3 months to 5 years). Apply our verified code to avail maximum discounts.</p>
               <div className="offer-action-row">
                 <button
                   type="button"
@@ -4104,6 +4679,1213 @@ function App() {
     );
   }
 
+  if (route.page === "prepladderResidency") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PrepLadder Residency Plans</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/platform/prepladder">Back to PrepLadder</a>
+            <a href="#/platform/prepladder/plans/residency#pricing-list">Pricing</a>
+            <a href="#/platform/prepladder/plans/residency#faq">FAQ</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PrepLadder Residency Plans
+              </motion.div>
+              <motion.h1 variants={item}>Prepladder Residency Plan Discount Coupon Code.</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Grab the best deal on all Super Elite Plans using Code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+                . These plans target specific specialties with structured video lectures, clinical QBanks,
+                and comprehensive notes.
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/platform/prepladder/plans/residency#pricing-list">
+                  View Prices
+                  <ArrowDown size={18} />
+                </a>
+              </motion.div>
+            </motion.div>
+
+            <motion.article
+              className="offer-highlight-card"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+            >
+              <div className="offer-line-header">
+                <span className="active-pill">
+                  <span className="active-dot" />
+                  Coupon Code
+                </span>
+              </div>
+              <h2>Get max discounts on all Residency packs.</h2>
+              <p>Discounted rates on all Residency and an additional discount of 1500.</p>
+              <div className="offer-action-row">
+                <button
+                  type="button"
+                  className={`code-chip code-chip-yellow ${
+                    copiedCode === "DRGHOSH" ? "code-chip-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <span>DRGHOSH</span>
+                  {copiedCode === "DRGHOSH" ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className="button secondary platform-link"
+                  href="https://www.prepladder.com/courses/medical-pg/offerings?utm_source=google_ads&utm_medium=cpc&utm_campaign=Medical-PG-Search-Brand-Desktop_India&utm_term=PL-Core+Variation&utm_term=prepladder&utm_campaign=&utm_source=google&utm_medium=cpc&gad_source=1&gad_campaignid=22894984745&gbraid=0AAAAADEdejBlP8EjGCTx8iP505SfUd6YF&gclid=Cj0KCQjwyr3OBhD0ARIsALlo-OlzEIj-cVNia1OqxLfF4-agjEp83lCc4U-ENBEIR2FmoMCQs02wrT8aAg-0EALw_wcB"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Site
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </motion.article>
+          </section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Features</span>
+              <h2>Key Plan Features</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderResidencyFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.article
+                    key={feature.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    {cardGlow}
+                    <div className="highlight-icon-wrap">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Subjects</span>
+              <h2>Choose The Subject you want to purchase the Plan for:</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderResidencySubjects.map((subject) => {
+                const Icon = subject.icon;
+                const href =
+                  subject.title === "ENT"
+                    ? "#/platform/prepladder/plans/residency-ent"
+                    : subject.title === "OBS-GYN"
+                      ? "#/platform/prepladder/plans/residency-obsgyn"
+                      : subject.title === "Radiology"
+                        ? "#/platform/prepladder/plans/residency-radiology"
+                        : subject.title === "Psychiatric"
+                          ? "#/platform/prepladder/plans/residency-psychiatry"
+                    : undefined;
+                return (
+                  <motion.article
+                    key={subject.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    <a href={href ?? "#"} className="plan-card-link" aria-disabled={!href}>
+                      {cardGlow}
+                      <div className="highlight-icon-wrap">
+                        <Icon size={22} />
+                      </div>
+                      <h3>{subject.title}</h3>
+                      <p>{subject.description}</p>
+                    </a>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="faq"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">FAQs</span>
+              <h2>Frequently Asked Questions</h2>
+            </motion.div>
+            <motion.div className="faq-list" variants={container}>
+              {prepladderResidencyFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <motion.article className="faq-item" key={faq.question} variants={item}>
+                    <button type="button" className="faq-trigger" onClick={() => setOpenFaq(isOpen ? null : index)}>
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <motion.div
+                      className="faq-answer"
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    >
+                      <p>{faq.answer}</p>
+                    </motion.div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+        </main>
+
+        <motion.div
+          className={copiedCode ? "toast visible" : "toast"}
+          initial={false}
+          animate={{ y: copiedCode ? 0 : 16, opacity: copiedCode ? 1 : 0 }}
+        >
+          <Check size={16} />
+          Copied to Clipboard!
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (route.page === "prepladderEnt") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PrepLadder Residency ENT</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/platform/prepladder/plans/residency">Back to Residency</a>
+            <a href="#/platform/prepladder/plans/residency-ent#pricing-list">Pricing</a>
+            <a href="#/platform/prepladder/plans/residency-ent#faq">FAQ</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PrepLadder Residency ENT
+              </motion.div>
+              <motion.h1 variants={item}>PrepLadder Discount Coupon For all Residency ENT Plans.</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Grab the best deal on all Residency ENT Plans using Code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+                . Ace your ENT Residency exam with ease!
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/platform/prepladder/plans/residency-ent#pricing-list">
+                  View Pricings
+                  <ArrowDown size={18} />
+                </a>
+              </motion.div>
+            </motion.div>
+
+            <motion.article
+              className="offer-highlight-card"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+            >
+              <div className="offer-line-header">
+                <span className="active-pill">
+                  <span className="active-dot" />
+                  Coupon Code
+                </span>
+              </div>
+              <h2>Get Max Discount on Residency ENT Plan Packs.</h2>
+              <p>Discounted rates for all Residency ENT Plan Packs and an additional discount of 1500.</p>
+              <div className="offer-action-row">
+                <button
+                  type="button"
+                  className={`code-chip code-chip-yellow ${
+                    copiedCode === "DRGHOSH" ? "code-chip-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <span>DRGHOSH</span>
+                  {copiedCode === "DRGHOSH" ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className="button secondary platform-link"
+                  href="https://www.prepladder.com/courses/ent-residency/plan"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Site
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </motion.article>
+          </section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Features</span>
+              <h2>Key Features</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderEntFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.article
+                    key={feature.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    {cardGlow}
+                    <div className="highlight-icon-wrap">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="pricing-list"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Pricing Section</span>
+              <h2>
+                Special Prices using code <span className="inline-code-highlight">DRGHOSH</span>
+              </h2>
+            </motion.div>
+
+            <motion.div className="pricing-table-shell" variants={item}>
+              <table className="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Pack Duration</th>
+                    <th>Website Price</th>
+                    <th>Coupon Code Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {prepladderEntPricing.map((row) => (
+                    <tr key={row.duration}>
+                      <td>{row.duration}</td>
+                      <td>
+                        <span className="mrp-price">{row.websitePrice}</span>
+                      </td>
+                      <td>
+                        <strong>{row.couponPrice}</strong>
+                        <div className="plan-subtitle">{row.benefit}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </motion.div>
+
+            <motion.div className="pricing-block" variants={item}>
+              <h3 className="pricing-block-title">Your Residency Prep Deserves No Breaks!</h3>
+              <p className="pricing-note">
+                Extend your ENT Residency Plan now and keep the momentum going
+              </p>
+              <div className="pricing-table-shell">
+                <table className="pricing-table">
+                  <thead>
+                    <tr>
+                      <th>Pack Duration</th>
+                      <th>Website Price</th>
+                      <th>Coupon Code Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {prepladderEntExtensionPricing.map((row) => (
+                      <tr key={row.duration}>
+                        <td>{row.duration}</td>
+                        <td>
+                          <span className="mrp-price">{row.websitePrice}</span>
+                        </td>
+                        <td>
+                          <strong>{row.couponPrice}</strong>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="faq"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">FAQs</span>
+              <h2>Frequently Asked Questions</h2>
+            </motion.div>
+            <motion.div className="faq-list" variants={container}>
+              {prepladderEntFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <motion.article className="faq-item" key={faq.question} variants={item}>
+                    <button type="button" className="faq-trigger" onClick={() => setOpenFaq(isOpen ? null : index)}>
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <motion.div
+                      className="faq-answer"
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    >
+                      <p>{faq.answer}</p>
+                    </motion.div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+        </main>
+
+        <motion.div
+          className={copiedCode ? "toast visible" : "toast"}
+          initial={false}
+          animate={{ y: copiedCode ? 0 : 16, opacity: copiedCode ? 1 : 0 }}
+        >
+          <Check size={16} />
+          Copied to Clipboard!
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (route.page === "prepladderObsGyn") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PrepLadder Residency OBS-GYN</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/platform/prepladder/plans/residency">Back to Residency</a>
+            <a href="#/platform/prepladder/plans/residency-obsgyn#pricing-list">Pricing</a>
+            <a href="#/platform/prepladder/plans/residency-obsgyn#faq">FAQ</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PrepLadder Residency OBS-GYN
+              </motion.div>
+              <motion.h1 variants={item}>PrepLadder Discount Coupon For all Residency OBS-GYN Plans.</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Grab the best deal on all Residency OBS-GYN Plans using Code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+                . Focused OBS-GYN Residency Preparation for Demanding Schedules.
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/platform/prepladder/plans/residency-obsgyn#pricing-list">
+                  View Pricings
+                  <ArrowDown size={18} />
+                </a>
+              </motion.div>
+            </motion.div>
+
+            <motion.article
+              className="offer-highlight-card"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+            >
+              <div className="offer-line-header">
+                <span className="active-pill">
+                  <span className="active-dot" />
+                  Coupon Code
+                </span>
+              </div>
+              <h2>Get Max Discount on Residency OBS-GYN Plan Packs.</h2>
+              <p>Discounted rates for all Residency OBS-GYN Plan Packs and an additional discount of 1500.</p>
+              <div className="offer-action-row">
+                <button
+                  type="button"
+                  className={`code-chip code-chip-yellow ${
+                    copiedCode === "DRGHOSH" ? "code-chip-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <span>DRGHOSH</span>
+                  {copiedCode === "DRGHOSH" ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className="button secondary platform-link"
+                  href="https://www.prepladder.com/courses/obs-gyn-residency?utm_term=&utm_campaign=&utm_source=google&utm_medium=cpc&gad_source=1&gad_campaignid=23533282289&gbraid=0AAAAADEdejDdIHFxbmzj895IhYRJVoxy3&gclid=Cj0KCQjwyr3OBhD0ARIsALlo-OmkX57TDymNa6Yp4QICTzF8yJgcOMetU6o45iE8ifgQld3t41wiQ5EaAh_WEALw_wcB"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Site
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </motion.article>
+          </section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Features</span>
+              <h2>Key Features</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderObsGynFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.article
+                    key={feature.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    {cardGlow}
+                    <div className="highlight-icon-wrap">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="pricing-list"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Pricing Section</span>
+              <h2>
+                Special Prices using code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+              </h2>
+            </motion.div>
+
+            <motion.div className="pricing-table-shell" variants={item}>
+              <table className="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Pack Duration</th>
+                    <th>Website Price</th>
+                    <th>Coupon Code Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {prepladderObsGynPricing.map((row) => (
+                    <tr key={row.duration}>
+                      <td>{row.duration}</td>
+                      <td>
+                        <span className="mrp-price">{row.websitePrice}</span>
+                      </td>
+                      <td>
+                        <strong>{row.couponPrice}</strong>
+                        <div className="plan-subtitle">{row.benefit}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </motion.div>
+
+            <motion.div className="pricing-block" variants={item}>
+              <h3 className="pricing-block-title">Your Residency Prep Deserves No Breaks!</h3>
+              <p className="pricing-note">
+                Extend your OBS-GYN Residency Plan now and keep the momentum going
+              </p>
+              <div className="pricing-table-shell">
+                <table className="pricing-table">
+                  <thead>
+                    <tr>
+                      <th>Pack Duration</th>
+                      <th>Website Price</th>
+                      <th>Coupon Code Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {prepladderObsGynExtensionPricing.map((row) => (
+                      <tr key={row.duration}>
+                        <td>{row.duration}</td>
+                        <td>
+                          <span className="mrp-price">{row.websitePrice}</span>
+                        </td>
+                        <td>
+                          <strong>{row.couponPrice}</strong>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="faq"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">FAQs</span>
+              <h2>Frequently Asked Questions</h2>
+            </motion.div>
+            <motion.div className="faq-list" variants={container}>
+              {prepladderObsGynFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <motion.article className="faq-item" key={faq.question} variants={item}>
+                    <button type="button" className="faq-trigger" onClick={() => setOpenFaq(isOpen ? null : index)}>
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <motion.div
+                      className="faq-answer"
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    >
+                      <p>{faq.answer}</p>
+                    </motion.div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+        </main>
+
+        <motion.div
+          className={copiedCode ? "toast visible" : "toast"}
+          initial={false}
+          animate={{ y: copiedCode ? 0 : 16, opacity: copiedCode ? 1 : 0 }}
+        >
+          <Check size={16} />
+          Copied to Clipboard!
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (route.page === "prepladderRadiology") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PrepLadder Residency Radiology</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/platform/prepladder/plans/residency">Back to Residency</a>
+            <a href="#/platform/prepladder/plans/residency-radiology#pricing-list">Pricing</a>
+            <a href="#/platform/prepladder/plans/residency-radiology#faq">FAQ</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PrepLadder Residency Radiology
+              </motion.div>
+              <motion.h1 variants={item}>PrepLadder Discount Coupon For all Residency Radiology Plans.</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Grab the best deal on all Residency Radiology Plans using Code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+                . Your Radiology Residency Companion - From Day One to Done
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/platform/prepladder/plans/residency-radiology#pricing-list">
+                  View Pricings
+                  <ArrowDown size={18} />
+                </a>
+              </motion.div>
+            </motion.div>
+
+            <motion.article
+              className="offer-highlight-card"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+            >
+              <div className="offer-line-header">
+                <span className="active-pill">
+                  <span className="active-dot" />
+                  Coupon Code
+                </span>
+              </div>
+              <h2>Get Max Discount on Residency Radiology Plan Packs.</h2>
+              <p>Discounted rates for all Residency Radiology Plan Packs and an additional discount of 1500.</p>
+              <div className="offer-action-row">
+                <button
+                  type="button"
+                  className={`code-chip code-chip-yellow ${
+                    copiedCode === "DRGHOSH" ? "code-chip-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <span>DRGHOSH</span>
+                  {copiedCode === "DRGHOSH" ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className="button secondary platform-link"
+                  href="https://www.prepladder.com/courses/radiology-residency?utm_term=&utm_campaign=&utm_source=google&utm_medium=cpc&gad_source=1&gad_campaignid=23533282289&gbraid=0AAAAADEdejDdIHFxbmzj895IhYRJVoxy3&gclid=Cj0KCQjwyr3OBhD0ARIsALlo-OnwqFXJK_JFB59QZtxBD3Rs9LEnaAlKtU-6gt3PookoR5Duzik6FYYaAjrwEALw_wcB"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Site
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </motion.article>
+          </section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Features</span>
+              <h2>Key Features</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderRadiologyFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.article
+                    key={feature.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    {cardGlow}
+                    <div className="highlight-icon-wrap">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="pricing-list"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Pricing Section</span>
+              <h2>
+                Special Prices using code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+              </h2>
+            </motion.div>
+
+            <motion.div className="pricing-table-shell" variants={item}>
+              <table className="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Pack Duration</th>
+                    <th>Website Price</th>
+                    <th>Using Coupon Code</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {prepladderRadiologyPricing.map((row) => (
+                    <tr key={row.duration}>
+                      <td>{row.duration}</td>
+                      <td>
+                        <span className="mrp-price">{row.websitePrice}</span>
+                      </td>
+                      <td>
+                        <strong>{row.couponPrice}</strong>
+                        <div className="plan-subtitle">{row.benefit}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </motion.div>
+
+            <motion.div className="pricing-block" variants={item}>
+              <h3 className="pricing-block-title">Your Residency Prep Deserves No Breaks!</h3>
+              <p className="pricing-note">
+                Extend your Radiology Residency Plan now and keep the momentum going
+              </p>
+              <div className="pricing-table-shell">
+                <table className="pricing-table">
+                  <thead>
+                    <tr>
+                      <th>Pack Duration</th>
+                      <th>Website Price</th>
+                      <th>Using Coupon Code</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {prepladderRadiologyExtensionPricing.map((row) => (
+                      <tr key={row.duration}>
+                        <td>{row.duration}</td>
+                        <td>
+                          <span className="mrp-price">{row.websitePrice}</span>
+                        </td>
+                        <td>
+                          <strong>{row.couponPrice}</strong>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="faq"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">FAQs</span>
+              <h2>Frequently Asked Questions</h2>
+            </motion.div>
+            <motion.div className="faq-list" variants={container}>
+              {prepladderRadiologyFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <motion.article className="faq-item" key={faq.question} variants={item}>
+                    <button type="button" className="faq-trigger" onClick={() => setOpenFaq(isOpen ? null : index)}>
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <motion.div
+                      className="faq-answer"
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    >
+                      <p>{faq.answer}</p>
+                    </motion.div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+        </main>
+
+        <motion.div
+          className={copiedCode ? "toast visible" : "toast"}
+          initial={false}
+          animate={{ y: copiedCode ? 0 : 16, opacity: copiedCode ? 1 : 0 }}
+        >
+          <Check size={16} />
+          Copied to Clipboard!
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (route.page === "prepladderPsychiatry") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PrepLadder Residency Psychiatry</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/platform/prepladder/plans/residency">Back to Residency</a>
+            <a href="#/platform/prepladder/plans/residency-psychiatry#pricing-list">Pricing</a>
+            <a href="#/platform/prepladder/plans/residency-psychiatry#faq">FAQ</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PrepLadder Residency Psychiatry
+              </motion.div>
+              <motion.h1 variants={item}>PrepLadder Discount Coupon For all Residency Psychiatry Plans.</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Grab the best deal on all Residency Psychiatry Plans using Code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+                . Simplify Your Psychiatry Residency Preparation
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/platform/prepladder/plans/residency-psychiatry#pricing-list">
+                  View Pricings
+                  <ArrowDown size={18} />
+                </a>
+              </motion.div>
+            </motion.div>
+
+            <motion.article
+              className="offer-highlight-card"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+            >
+              <div className="offer-line-header">
+                <span className="active-pill">
+                  <span className="active-dot" />
+                  Coupon Code
+                </span>
+              </div>
+              <h2>Get Max Discount on Residency Psychiatry Plan Packs.</h2>
+              <p>Discounted rates for all Residency Psychiatry Plan Packs and an additional discount of 1500.</p>
+              <div className="offer-action-row">
+                <button
+                  type="button"
+                  className={`code-chip code-chip-yellow ${
+                    copiedCode === "DRGHOSH" ? "code-chip-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <span>DRGHOSH</span>
+                  {copiedCode === "DRGHOSH" ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+                <a
+                  className="button secondary platform-link"
+                  href="https://www.prepladder.com/psychiatry-residency-study-material?utm_term=&utm_campaign=&utm_source=google&utm_medium=cpc&gad_source=1&gad_campaignid=23533282289&gbraid=0AAAAADEdejDdIHFxbmzj895IhYRJVoxy3&gclid=Cj0KCQjwyr3OBhD0ARIsALlo-OnPR14KnDvnj5zaVVJvjrz8z4KIYmurvyPweOKOeiJkVeWKAr2DlXoaApDwEALw_wcB"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Site
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </motion.article>
+          </section>
+
+          <motion.section
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Features</span>
+              <h2>Key Features</h2>
+            </motion.div>
+            <motion.div className="mission-include-grid" variants={container}>
+              {prepladderPsychiatryFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.article
+                    key={feature.title}
+                    className="mission-include-card glow-hover-card"
+                    variants={item}
+                  >
+                    {cardGlow}
+                    <div className="highlight-icon-wrap">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="pricing-list"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Pricing Section</span>
+              <h2>
+                Special Prices using code{" "}
+                <button
+                  type="button"
+                  className={`inline-code-chip inline-code-text ${
+                    copiedCode === "DRGHOSH" ? "inline-code-text-active" : ""
+                  }`}
+                  onClick={() => handleCopy("DRGHOSH")}
+                  data-coupon-code="true"
+                >
+                  <strong>DRGHOSH</strong>
+                </button>
+              </h2>
+            </motion.div>
+
+            <motion.div className="pricing-table-shell" variants={item}>
+              <table className="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Pack Duration</th>
+                    <th>Website Price</th>
+                    <th>Using Coupon code</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {prepladderPsychiatryPricing.map((row) => (
+                    <tr key={row.duration}>
+                      <td>{row.duration}</td>
+                      <td>
+                        <span className="mrp-price">{row.websitePrice}</span>
+                      </td>
+                      <td>
+                        <strong>{row.couponPrice}</strong>
+                        <div className="plan-subtitle">{row.benefit}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </motion.div>
+
+            <motion.div className="pricing-block" variants={item}>
+              <h3 className="pricing-block-title">Your Residency Prep Deserves No Breaks!</h3>
+              <p className="pricing-note">
+                Extend your Psychiatry Residency Plan now and keep the momentum going
+              </p>
+              <div className="pricing-table-shell">
+                <table className="pricing-table">
+                  <thead>
+                    <tr>
+                      <th>Pack Duration</th>
+                      <th>Website Price</th>
+                      <th>Using Coupon Code</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {prepladderPsychiatryExtensionPricing.map((row) => (
+                      <tr key={row.duration}>
+                        <td>{row.duration}</td>
+                        <td>
+                          <span className="mrp-price">{row.websitePrice}</span>
+                        </td>
+                        <td>
+                          <strong>{row.couponPrice}</strong>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.section>
+
+          <motion.section
+            id="faq"
+            className="section"
+            initial={false}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={container}
+          >
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">FAQs</span>
+              <h2>Frequently Asked Questions</h2>
+            </motion.div>
+            <motion.div className="faq-list" variants={container}>
+              {prepladderPsychiatryFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <motion.article className="faq-item" key={faq.question} variants={item}>
+                    <button type="button" className="faq-trigger" onClick={() => setOpenFaq(isOpen ? null : index)}>
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <motion.div
+                      className="faq-answer"
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    >
+                      <p>{faq.answer}</p>
+                    </motion.div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </motion.section>
+        </main>
+
+        <motion.div
+          className={copiedCode ? "toast visible" : "toast"}
+          initial={false}
+          animate={{ y: copiedCode ? 0 : 16, opacity: copiedCode ? 1 : 0 }}
+        >
+          <Check size={16} />
+          Copied to Clipboard!
+        </motion.div>
+      </div>
+    );
+  }
+
   if (route.page === "prepladderExtension") {
     return (
       <div className="app-shell">
@@ -4598,8 +6380,7 @@ function App() {
               </motion.div>
               <motion.h1 variants={item}>PW MedEd Discount Coupon Code</motion.h1>
               <motion.p className="detail-lead" variants={item}>
-                Looking for a verified PW MedEd / PWMED discount coupon code? You've found the
-                official source. Use our exclusive PW MedEd promo code{" "}
+                 Use our exclusive PW MedEd promo code{" "}
                 <button
                   type="button"
                   className={`inline-code-chip inline-code-text-large ${
@@ -4633,6 +6414,8 @@ function App() {
                 </span>
               </div>
               <h2>Save up to 40% + ₹1500 on PW MedEd One Plan.</h2>
+              <p>OnePlan for Professional MBBS, NEET PG/ INI CET and FMGE exams. Apply our verified code to avail maximum discounts.</p>
+              
               <div className="offer-action-row">
                 <button
                   type="button"
@@ -4776,7 +6559,7 @@ function App() {
               </table>
             </motion.div>
             <motion.div className="promo-announce" variants={item}>
-              Unlock 1-Year FARRE Free | Use Coupon Code MEDED
+              Unlock 1-Year FARRE Free | Use Coupon Code MEDLIVE
             </motion.div>
           </motion.section>
 
@@ -5118,7 +6901,7 @@ function App() {
                 </span>
                 <span className="offer-save">Extra Savings</span>
               </div>
-              <h2>Get the ₹1000 Extra Discount on all premium plans.</h2>
+              <h2>Get the ₹1500 Extra Discount on all premium plans.</h2>
               <p>Valid on NEET PG Mission 3.0 &amp; FMGE Mission 200+.</p>
               <div className="offer-action-row">
                 <button
@@ -5265,6 +7048,133 @@ function App() {
     );
   }
 
+  if (route.page === "pwmededBds") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedCoupon Vault</p>
+              <span>PW MedED BDS</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/">Home</a>
+            <a href="#/#select-platform">Select Platform</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <section className="detail-hero section">
+            <motion.div initial={false} animate="show" variants={container}>
+              <motion.div className="eyebrow" variants={item}>
+                <Sparkles size={16} />
+                PW MedED BDS
+              </motion.div>
+              <motion.h1 variants={item}>Coming Soon</motion.h1>
+              <motion.p className="detail-lead" variants={item}>
+                Meanwhile feel free to explore other courses and grab curated coupon codes unlocking
+                maximum discounts.
+              </motion.p>
+              <motion.div className="hero-actions" variants={item}>
+                <a className="button primary" href="#/">
+                  View Other Courses
+                </a>
+              </motion.div>
+            </motion.div>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
+  if (route.page === "privacyPolicy") {
+    return (
+      <div className="app-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <header className="floating-nav">
+          <div className="brand-lockup">
+            <div className="brand-mark">MV</div>
+            <div>
+              <p>MedicalCoupons.in</p>
+              <span>Privacy Policy</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#/">Home</a>
+            <a href="#/privacy-policy">Privacy Policy</a>
+            <a href="#/#contact-home">Contact</a>
+          </nav>
+        </header>
+
+        <main className="detail-main">
+          <motion.section className="section" initial={false} animate="show" variants={container}>
+            <motion.div className="section-heading" variants={item}>
+              <span className="section-kicker">Privacy Policy</span>
+              <h2>Privacy Policy</h2>
+              <p className="pricing-subtitle">Last Updated: April 2026</p>
+            </motion.div>
+
+            <motion.article className="offer-highlight-card" variants={item}>
+              <p>
+                At neetfmgemedicalcouponcodes.com, accessible from https://neetfmgecouponcodes.com, one of our main priorities is
+                the privacy of our visitors. This Privacy Policy document contains types of information that is
+                collected and recorded by us and how we use it.
+              </p>
+            </motion.article>
+
+            <motion.div className="faq-list" variants={container}>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>1. Who We Are</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>This website is created by Shreyan Sadhukhan (Studying at IIT Madras) and managed by Dr. Shreyasi Ghosh (Studying at Gouri Devi IMSH). We are a promotional partner/affiliate for Cerebellum Academy, PrepLadder and PhysicsWallah.</p>
+                </div>
+              </motion.article>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>2. Affiliate Disclosure</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>We are a fan-based promotional website. We are not the official website of Cerebellum Academy or PrepLadder. When you use coupon code DRGHOSH or MEDLIVE, we may receive a small referral benefit or credit, which helps support the maintenance of this website and our student community.</p>
+                </div>
+              </motion.article>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>3. Information We Collect</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>We do not collect personal data such as names, email addresses, or phone numbers directly on this website. We do not have a login system.</p>
+                  <p>However, we may use third-party tools like Google Analytics to track the number of visitors, pages visited, and clicks on coupon code buttons.</p>
+                </div>
+              </motion.article>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>4. Cookies</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>Like any other website, neetfmgecouponcodes.com uses cookies. These cookies store visitor preferences and the pages that the visitor accessed or visited, and the information is used to optimize the user experience.</p>
+                </div>
+              </motion.article>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>5. Third Party Privacy Policies</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>Our Privacy Policy does not apply to other advertisers or websites. We advise you to consult the respective Privacy Policies of these third-party ad servers for more detailed information, including how to opt out of certain options.</p>
+                </div>
+              </motion.article>
+              <motion.article className="faq-item" variants={item}>
+                <div className="faq-trigger"><span>6. Contact Us</span></div>
+                <div className="faq-answer" style={{ height: "auto", opacity: 1 }}>
+                  <p>
+                    If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us via our{" "}
+                    <a href="#/#contact-home">Contact</a>.
+                  </p>
+                </div>
+              </motion.article>
+            </motion.div>
+          </motion.section>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <div className="ambient ambient-one" />
@@ -5280,6 +7190,7 @@ function App() {
         <nav>
           <a href="#select-platform">Select Platform</a>
           <a href="#how-it-works">How It Works</a>
+          <a href="#contact-home">Contact</a>
           <a href="#faq">FAQ</a>
         </nav>
       </header>
@@ -5289,7 +7200,7 @@ function App() {
           <motion.div className="hero-copy" initial={false} animate="show" variants={container}>
             <motion.div className="eyebrow" variants={item}>
               <Sparkles size={16} />
-              Premium savings for NEET aspirants
+              Premium savings for NEET and FMGE Plans
             </motion.div>
             <motion.h1 variants={item}>Save on Medical Courses</motion.h1>
             <motion.p variants={item}>
@@ -5299,8 +7210,8 @@ function App() {
               <a className="button primary" href="#select-platform">
                 Select Platform
               </a>
-              <a className="button secondary" href="#faq">
-                View FAQ
+              <a className="button secondary" href="#how-it-works">
+                How it works
               </a>
             </motion.div>
             <motion.div className="stats-grid" variants={item}>
@@ -5447,6 +7358,47 @@ function App() {
           </motion.div>
         </motion.section>
 
+        <section className="section support-stack" id="contact-home">
+          <motion.article
+            className="support-card"
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: smoothEase }}
+          >
+            <div className="support-head">
+              <div>
+                <span className="section-kicker">Contact</span>
+                <h3>For extra discount and live support, Contact us</h3>
+              </div>
+              <ArrowDown size={22} className="support-arrow" />
+            </div>
+
+            <a
+              className="button primary support-button"
+              href="https://wa.me/918777473925"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <PhoneCall size={18} />
+              Call / Whatsapp Now
+            </a>
+
+            <div className="channel-block">
+              <p>Daily NEET PG/FMGE/Prof Plans/INICET MCQs, Notes &amp; Latest Offers:</p>
+              <a
+                className="button secondary support-button"
+                href="https://chat.whatsapp.com/JfCP0dWS60K6TQIClhjVOi?mode=gi_t"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={18} />
+                Join WhatsApp Channel
+              </a>
+            </div>
+          </motion.article>
+        </section>
+
         <motion.section
           id="faq"
           className="section"
@@ -5494,15 +7446,15 @@ function App() {
             </div>
           </div>
           <p className="footer-copy">
-            A premium static showcase for verified-style coupon discovery across NEET and MBBS prep platforms.
+            Empowering aspiring medical professionals with exclusive discounts on top courses. We partner with trusted platforms to bring you verified coupons, helping you learn smarter and save more on your journey to success.
           </p>
         </div>
         <div className="footer-links">
-          <a href="#">Home</a>
-          <a href="#select-platform">Select Platform</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#">Privacy Policy</a>
-          <a href="mailto:contact@medcouponvault.example">Contact</a>
+          <a href="#/">Home</a>
+          <a href="#/#select-platform">Select Platform</a>
+          <a href="#/#how-it-works">How It Works</a>
+          <a href="#/#contact-home">Contact</a>
+          <a href="#/privacy-policy">Privacy Policy</a>
         </div>
       </footer>
 
